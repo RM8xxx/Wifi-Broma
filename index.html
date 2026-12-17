@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Configuración de Red</title>
+    <title>Wi-Fi • Totalplay-2.4G-bff0</title>
     
     <style>
         * {
@@ -26,25 +26,36 @@
         }
         .interface-container {
             text-align: center;
-            padding: 20px;
+            padding: 24px;
             width: 100%;
-            max-width: 320px;
+            max-width: 340px;
+            transition: opacity 0.25s ease;
         }
         .wifi-icon {
-            width: 70px;
-            height: 70px;
-            margin-bottom: 30px;
-            color: #e1e1e1;
-            opacity: 0.9;
+            width: 68px;
+            height: 68px;
+            margin-bottom: 24px;
+            color: #3498db;
+        }
+        .network-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            color: #d1d1d6;
+            font-family: monospace;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .loading-spinner {
             width: 32px;
             height: 32px;
-            border: 3.5px solid rgba(255, 255, 255, 0.1);
+            border: 3.5px solid rgba(255, 255, 255, 0.12);
             border-top-color: #3498db;
             border-radius: 50%;
-            margin: 0 auto 24px auto;
-            animation: spin 0.9s linear infinite;
+            margin: 0 auto 22px auto;
+            animation: spin 0.85s linear infinite;
         }
         .text-title {
             color: #ffffff;
@@ -57,6 +68,32 @@
             color: #8e8e93;
             font-size: 13px;
             font-weight: 400;
+            min-height: 18px;
+        }
+        /* Pantalla final con la imagen de broma */
+        .prank-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: #000000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 10;
+        }
+        .prank-screen img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 14px;
+            object-fit: contain;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+        }
+        .prank-caption {
+            margin-top: 16px;
+            color: #a1a1aa;
+            font-size: 13px;
+            text-align: center;
         }
         @keyframes spin {
             0% { transform: rotate(0deg); }
@@ -66,7 +103,7 @@
 </head>
 <body>
 
-    <div class="interface-container">
+    <div class="interface-container" id="loadingScreen">
         <svg class="wifi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
             <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
@@ -74,21 +111,41 @@
             <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="2.5"></line>
         </svg>
 
+        <div class="network-badge">Totalplay-2.4G-bff0</div>
+
         <div class="loading-spinner"></div>
 
-        <div class="text-title">Conectando a la red WiFi...</div>
-        <div class="text-subtitle">Obteniendo dirección IP, por favor espere...</div>
+        <div class="text-title" id="mainTitle">Conectando a WiFi de Pipe...</div>
+        <div class="text-subtitle" id="subTitle">Autenticando dispositivo (100 Mbps)...</div>
+    </div>
+
+    <div class="prank-screen" id="prankScreen">
+        <img id="prankImg" src="https://i.pinimg.com/1200x/cc/14/d7/cc14d7c6d4576a0dda7d3e6b2ce6ed54.jpg" alt="Acceso denegado">
+        <p class="prank-caption">Ya en serio: desdobla la parte de abajo de la hoja 👀</p>
     </div>
 
     <script>
-        // Precarga la imagen en segundo plano para que salga instantánea
-        const preload = new Image();
-        preload.src = "https://i.pinimg.com/1200x/cc/14/d7/cc14d7c6d4576a0dda7d3e6b2ce6ed54.jpg";
+        const subTitle = document.getElementById("subTitle");
+        const mainTitle = document.getElementById("mainTitle");
 
-        // Redirige exactamente tras 4 segundos garantizados
+        // Cambia los mensajes para hacerlo más creíble
         setTimeout(() => {
-            window.location.href = "https://i.pinimg.com/1200x/cc/14/d7/cc14d7c6d4576a0dda7d3e6b2ce6ed54.jpg";
-        }, 4000);
+            subTitle.textContent = "Obteniendo dirección IP...";
+        }, 1400);
+
+        setTimeout(() => {
+            mainTitle.textContent = "Verificando acceso...";
+            subTitle.textContent = "Comprobando permisos de invitado...";
+        }, 2800);
+
+        // Muestra la foto de golpe a los 4.2 segundos y vibra en Android
+        setTimeout(() => {
+            if (navigator.vibrate) {
+                navigator.vibrate([120, 60, 120]);
+            }
+            document.getElementById("loadingScreen").style.display = "none";
+            document.getElementById("prankScreen").style.display = "flex";
+        }, 4200);
     </script>
 
 </body>
