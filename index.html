@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Wi-Fi • Totalplay-2.4G-bff0</title>
+    <title>Wi-Fi • Invitados de pipe</title>
     <style>
         * {
             box-sizing: border-box;
@@ -33,14 +33,12 @@
             max-width: 340px;
             padding: 24px;
         }
-        /* Logo WiFi arriba centrado */
         .logo-wifi {
             width: 72px;
             height: 72px;
             color: #3498db;
             margin-bottom: 14px;
         }
-        /* Nombre del internet abajo del logo */
         .nombre-red {
             font-size: 21px;
             font-weight: 600;
@@ -48,7 +46,6 @@
             letter-spacing: 0.3px;
             margin-bottom: 24px;
         }
-        /* Aviso inicial de confirmación */
         .aviso-box {
             width: 100%;
             display: flex;
@@ -77,7 +74,6 @@
             transform: scale(0.97);
             background-color: #2980b9;
         }
-        /* Pantalla de carga (oculta al inicio) */
         .carga-box {
             display: none;
             flex-direction: column;
@@ -103,7 +99,6 @@
             font-size: 13px;
             color: #8e8e93;
         }
-        /* Pantalla final de la broma */
         .pantalla-broma {
             display: none;
             position: fixed;
@@ -135,7 +130,6 @@
 <body>
 
     <div class="contenedor" id="pantallaPrincipal">
-        <!-- Logo WiFi arriba -->
         <svg class="logo-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
             <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
@@ -143,16 +137,13 @@
             <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="2.5"></line>
         </svg>
 
-        <!-- Nombre del internet abajo -->
-        <div class="nombre-red">Totalplay-2.4G-bff0</div>
+        <div class="nombre-red">Invitados de pipe</div>
 
-        <!-- Paso 1: Aviso de confirmación -->
         <div class="aviso-box" id="pasoConfirmar">
             <p class="aviso-texto">Se va a conectar automáticamente a esta red Wi-Fi de invitados.</p>
             <button class="btn-aceptar" onclick="iniciarBroma()">Aceptar y conectar</button>
         </div>
 
-        <!-- Paso 2: Carga falsa -->
         <div class="carga-box" id="pasoCarga">
             <div class="spinner"></div>
             <div class="estado-principal" id="txt1">Conectando a la red...</div>
@@ -160,7 +151,6 @@
         </div>
     </div>
 
-    <!-- Paso 3: Imagen y mensaje final -->
     <div class="pantalla-broma" id="pantallaBroma">
         <img src="gorila.jpg" alt="Acceso denegado">
         <p class="mensaje-broma">Ya en serio: desdobla la parte de abajo de la hoja 👀</p>
@@ -175,13 +165,11 @@
         reproductor.volume = 1.0;
 
         function iniciarBroma() {
-            // Al tocar "Aceptar y conectar", el navegador autoriza el sonido
             reproductor.play().then(() => {
                 reproductor.pause();
                 reproductor.currentTime = 0;
             }).catch(() => {});
 
-            // Cambia a la pantalla de carga
             document.getElementById("pasoConfirmar").style.display = "none";
             document.getElementById("pasoCarga").style.display = "flex";
 
