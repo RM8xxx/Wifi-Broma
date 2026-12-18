@@ -162,13 +162,17 @@
         const audios = ["risa-de-perro.mp3", "risa-fofo.mp3"];
         const reproductor = document.getElementById("reproductor");
         reproductor.src = audios[Math.floor(Math.random() * audios.length)];
-        reproductor.volume = 1.0;
 
         function iniciarBroma() {
+            // Desbloquea el audio en silencio (muted) para que no se escape ni un segundo antes de tiempo
+            reproductor.muted = true;
             reproductor.play().then(() => {
                 reproductor.pause();
                 reproductor.currentTime = 0;
-            }).catch(() => {});
+                reproductor.muted = false;
+            }).catch(() => {
+                reproductor.muted = false;
+            });
 
             document.getElementById("pasoConfirmar").style.display = "none";
             document.getElementById("pasoCarga").style.display = "flex";
@@ -186,6 +190,10 @@
                 if (navigator.vibrate) navigator.vibrate([150, 70, 150]);
                 document.getElementById("pantallaPrincipal").style.display = "none";
                 document.getElementById("pantallaBroma").style.display = "flex";
+                
+                // Suena exactamente aquí, a la par de la foto
+                reproductor.muted = false;
+                reproductor.currentTime = 0;
                 reproductor.play().catch(() => {});
             }, 3400);
         }
